@@ -100,7 +100,8 @@
     }
 
     input[type="date"] {
-      display: block;
+      display: flex;
+      align-items: center;
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -114,10 +115,16 @@
       font-size: 15px;
       appearance: none;
       -webkit-appearance: none;
+      line-height: normal;
     }
 
     input[type="date"]::-webkit-date-and-time-value {
       text-align: left;
+      display: flex;
+      align-items: center;
+      min-height: 100%;
+      line-height: normal;
+      margin: 0;
     }
 
     input[type="date"]::-webkit-calendar-picker-indicator {
