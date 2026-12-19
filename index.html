@@ -2,320 +2,429 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff5f2">
-<title>마음 일기 ❤️</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>마음 일기 ❤️</title>
 
-<style>
-* { box-sizing: border-box; }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  padding: 25px 16px 45px;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #fff5f2;
-  color: #55413f;
-}
+    html {
+      width: 100%;
+      overflow-x: hidden;
+    }
 
-.container {
-  max-width: 520px;
-  margin: auto;
-}
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #fff5f2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #55413f;
+    }
 
-header {
-  text-align: center;
-  padding: 25px 10px 20px;
-}
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
 
-.logo {
-  width: 75px;
-  height: 75px;
-  margin: auto;
-  display: grid;
-  place-items: center;
-  background: white;
-  border-radius: 25px;
-  box-shadow: 0 6px 18px #edc9c455;
-  font-size: 39px;
-}
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
 
-header h1 {
-  color: #b94f59;
-  font-size: 30px;
-  margin: 15px 0 7px;
-}
+    .logo {
+      width: 105px;
+      height: 105px;
+      margin: 0 auto 14px;
+      background: #fff;
+      border: 2px solid #f5d9d4;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 4px 12px #e8c7c050;
+    }
 
-header p {
-  color: #a78a86;
-  font-size: 14px;
-}
+    .heart {
+      color: #e64f62;
+      font-size: 40px;
+      line-height: 1;
+    }
 
-.card {
-  background: #fffdfc;
-  padding: 22px;
-  border-radius: 23px;
-  margin-bottom: 18px;
-  border: 1px solid #f6e4df;
-  box-shadow: 0 6px 20px #e8c9c533;
-}
+    .book {
+      font-size: 34px;
+      line-height: 1;
+    }
 
-h2 {
-  font-size: 18px;
-  color: #754c4d;
-  margin: 0 0 16px;
-}
+    h1 {
+      color: #d94f62;
+      font-size: 26px;
+      margin: 8px 0;
+    }
 
-.moods {
-  display: flex;
-  justify-content: space-between;
-  gap: 7px;
-  margin: 17px 0 24px;
-}
+    .subtitle {
+      color: #a98b86;
+      font-size: 13px;
+    }
 
-.mood {
-  flex: 1;
-  padding: 11px 3px;
-  border: 2px solid #f4e5e1;
-  border-radius: 15px;
-  background: white;
-  font-size: 25px;
-  cursor: pointer;
-}
+    .card {
+      width: 100%;
+      min-width: 0;
+      background: white;
+      border: 1px solid #f3dcd7;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 15px #e8c7c030;
+    }
 
-.mood.selected {
-  border-color: #e58c91;
-  background: #fff0ef;
-  transform: translateY(-3px);
-}
+    h2 {
+      font-size: 17px;
+      color: #bd6870;
+      margin: 0 0 14px;
+    }
 
-input, textarea {
-  width: 100%;
-  border: 1px solid #f0ded9;
-  background: #fffaf8;
-  border-radius: 13px;
-  padding: 14px;
-  font: inherit;
-  color: #55413f;
-  margin: 8px 0 20px;
-  outline: none;
-}
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #806b67;
+    }
 
-input:focus, textarea:focus {
-  border-color: #df9297;
-}
+    input[type="date"] {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 0 10px;
+      border: 1px solid #efd5d0;
+      border-radius: 12px;
+      background: #fffaf9;
+      color: #55413f;
+      font-family: inherit;
+      font-size: 15px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
 
-textarea {
-  min-height: 145px;
-  resize: vertical;
-  line-height: 1.7;
-}
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+    }
 
-.save {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 15px;
-  background: #d96f79;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 5px 12px #d96f7933;
-}
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      margin: 0;
+      padding: 3px;
+    }
 
-.save:active {
-  transform: scale(.98);
-}
+    .moods {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 22px;
+    }
 
-.entry {
-  padding: 16px 0;
-  border-bottom: 1px solid #f3e7e3;
-}
+    .mood {
+      width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 0;
+      border: 1px solid #f2ded9;
+      background: #fff8f6;
+      border-radius: 12px;
+      font-size: 23px;
+      cursor: pointer;
+    }
 
-.entry:last-child {
-  border-bottom: none;
-}
+    .mood.selected {
+      background: #ffe1e2;
+      border: 2px solid #e87580;
+    }
 
-.entry-date {
-  color: #bd8586;
-  font-size: 13px;
-}
+    textarea {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 135px;
+      padding: 13px;
+      border: 1px solid #efd5d0;
+      border-radius: 12px;
+      background: #fffaf9;
+      color: #55413f;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
 
-.entry-text {
-  white-space: pre-wrap;
-  line-height: 1.7;
-  margin: 10px 0;
-  color: #66514e;
-}
+    input:focus,
+    textarea:focus {
+      border-color: #e58c96;
+      outline: none;
+    }
 
-.delete {
-  border: none;
-  background: #fff0ee;
-  color: #bd666b;
-  border-radius: 10px;
-  padding: 8px 13px;
-  cursor: pointer;
-}
+    button.save {
+      display: block;
+      width: 100%;
+      height: 49px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #e65d70;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-.empty {
-  text-align: center;
-  color: #b69b96;
-  padding: 25px 5px;
-  line-height: 1.8;
-}
+    button.save:active {
+      background: #cc485b;
+    }
 
-.heart {
-  color: #d85e69;
-}
+    .diary-item {
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #f3dfdb;
+      border-radius: 13px;
+      margin-top: 12px;
+      background: #fffaf9;
+      overflow-wrap: anywhere;
+    }
 
-footer {
-  text-align: center;
-  color: #bd9d98;
-  font-size: 12px;
-  padding: 10px;
-}
-</style>
+    .diary-date {
+      color: #c36c75;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .diary-mood {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .diary-content {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    .empty {
+      color: #b9a6a2;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 14px;
+    }
+
+    .delete {
+      margin-top: 12px;
+      padding: 8px 13px;
+      border: none;
+      border-radius: 8px;
+      background: #f8e5e2;
+      color: #bd6870;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: #bd9e98;
+      font-size: 12px;
+      padding: 12px 0;
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .moods {
+        gap: 5px;
+      }
+
+      .mood {
+        font-size: 21px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="container">
+  <div class="container">
 
-<header>
-  <div class="logo">📖<span class="heart">♥</span></div>
-  <h1>마음 일기 ❤️</h1>
-  <p>오늘의 마음을 소중하게 기록해요.</p>
-</header>
+    <header>
+      <div class="logo">
+        <span class="heart">♥</span>
+        <span class="book">📖</span>
+      </div>
 
-<section class="card">
-  <h2>오늘의 기분은 어떤가요? 💗</h2>
+      <h1>마음 일기 ❤️</h1>
+      <div class="subtitle">오늘의 마음을 소중하게 기록해 봐요</div>
+    </header>
 
-  <div class="moods">
-    <button class="mood" data-mood="😊">😊</button>
-    <button class="mood" data-mood="😄">😄</button>
-    <button class="mood" data-mood="😐">😐</button>
-    <button class="mood" data-mood="😔">😔</button>
-    <button class="mood" data-mood="😴">😴</button>
+    <section class="card">
+      <h2>오늘의 일기</h2>
+
+      <label for="date">날짜</label>
+      <input type="date" id="date">
+
+      <h2 style="margin-top: 22px;">오늘의 기분</h2>
+
+      <div class="moods">
+        <button type="button" class="mood" data-mood="😊">😊</button>
+        <button type="button" class="mood" data-mood="🥰">🥰</button>
+        <button type="button" class="mood" data-mood="😐">😐</button>
+        <button type="button" class="mood" data-mood="😢">😢</button>
+        <button type="button" class="mood" data-mood="😡">😡</button>
+      </div>
+
+      <h2>오늘 있었던 일</h2>
+
+      <textarea id="content" placeholder="오늘은 어떤 하루였나요? 자유롭게 적어 보세요."></textarea>
+
+      <button type="button" class="save" id="saveButton">
+        일기 저장하기 ❤️
+      </button>
+    </section>
+
+    <section class="card">
+      <h2>나의 일기 모음</h2>
+      <div id="diaryList"></div>
+    </section>
+
+    <footer>
+      나의 소중한 하루하루를 기억해요 ❤️
+    </footer>
+
   </div>
 
-  <h2>날짜 📅</h2>
-  <input type="date" id="date">
+  <script>
+    const dateInput = document.getElementById("date");
+    const contentInput = document.getElementById("content");
+    const diaryList = document.getElementById("diaryList");
+    const moodButtons = document.querySelectorAll(".mood");
 
-  <h2>오늘 있었던 일 ✍️</h2>
-  <textarea id="content"
-    placeholder="오늘은 어떤 하루였나요?&#10;작은 일도 편하게 적어보세요."></textarea>
+    let selectedMood = "😊";
+    let diaries = [];
 
-  <button class="save" onclick="saveDiary()">
-    일기 저장하기 ❤️
-  </button>
-</section>
+    try {
+      diaries = JSON.parse(localStorage.getItem("mindDiary") || "[]");
+      if (!Array.isArray(diaries)) diaries = [];
+    } catch {
+      diaries = [];
+    }
 
-<section class="card">
-  <h2>나의 소중한 기록 💌</h2>
-  <div id="entries"></div>
-</section>
+    const today = new Date();
+    const localDate = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
 
-<footer>
-  매일의 작은 마음도 소중하니까요. ❤️
-</footer>
+    dateInput.value = localDate;
 
-</div>
+    moodButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        moodButtons.forEach(item => item.classList.remove("selected"));
+        button.classList.add("selected");
+        selectedMood = button.dataset.mood;
+      });
+    });
 
-<script>
-let selectedMood = "";
-let diaries = JSON.parse(
-  localStorage.getItem("mindDiary") || "[]"
-);
+    moodButtons[0].classList.add("selected");
 
-const dateInput = document.getElementById("date");
-dateInput.value = new Date().toLocaleDateString("en-CA");
+    document.getElementById("saveButton").addEventListener("click", () => {
+      const date = dateInput.value;
+      const content = contentInput.value.trim();
 
-document.querySelectorAll(".mood").forEach(button => {
-  button.addEventListener("click", () => {
-    selectedMood = button.dataset.mood;
+      if (!date) {
+        alert("날짜를 선택해 주세요!");
+        return;
+      }
 
-    document.querySelectorAll(".mood").forEach(b =>
-      b.classList.remove("selected")
-    );
+      if (!content) {
+        alert("오늘의 일기를 적어 주세요!");
+        return;
+      }
 
-    button.classList.add("selected");
-  });
-});
+      diaries.unshift({
+        date,
+        mood: selectedMood,
+        content
+      });
 
-function saveDiary() {
-  const date = dateInput.value;
-  const content = document.getElementById("content").value.trim();
+      localStorage.setItem("mindDiary", JSON.stringify(diaries));
 
-  if (!date || !selectedMood || !content) {
-    alert("날짜, 기분, 내용을 모두 입력해 주세요!");
-    return;
-  }
+      contentInput.value = "";
+      renderDiaries();
 
-  diaries.unshift({
-    id: Date.now(),
-    date,
-    mood: selectedMood,
-    content
-  });
+      alert("오늘의 일기가 저장되었어요 ❤️");
+    });
 
-  localStorage.setItem("mindDiary", JSON.stringify(diaries));
+    function deleteDiary(index) {
+      if (!confirm("이 일기를 삭제할까요?")) return;
 
-  document.getElementById("content").value = "";
-  selectedMood = "";
+      diaries.splice(index, 1);
+      localStorage.setItem("mindDiary", JSON.stringify(diaries));
+      renderDiaries();
+    }
 
-  document.querySelectorAll(".mood").forEach(b =>
-    b.classList.remove("selected")
-  );
+    function renderDiaries() {
+      diaryList.replaceChildren();
 
-  showDiaries();
-  alert("오늘의 마음을 저장했어요! ❤️");
-}
+      if (diaries.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "아직 작성한 일기가 없어요.";
+        diaryList.appendChild(empty);
+        return;
+      }
 
-function deleteDiary(id) {
-  if (!confirm("이 일기를 삭제할까요?")) return;
+      diaries.forEach((diary, index) => {
+        const item = document.createElement("div");
+        item.className = "diary-item";
 
-  diaries = diaries.filter(d => d.id !== id);
-  localStorage.setItem("mindDiary", JSON.stringify(diaries));
-  showDiaries();
-}
+        const date = document.createElement("div");
+        date.className = "diary-date";
+        date.textContent = diary.date;
 
-function showDiaries() {
-  const area = document.getElementById("entries");
-  area.replaceChildren();
+        const mood = document.createElement("div");
+        mood.className = "diary-mood";
+        mood.textContent = diary.mood;
 
-  if (diaries.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "아직 작성한 일기가 없어요. ❤️";
-    area.append(empty);
-    return;
-  }
+        const content = document.createElement("div");
+        content.className = "diary-content";
+        content.textContent = diary.content;
 
-  diaries.forEach(d => {
-    const item = document.createElement("div");
-    item.className = "entry";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete";
+        remove.textContent = "삭제하기";
+        remove.addEventListener("click", () => deleteDiary(index));
 
-    const date = document.createElement("div");
-    date.className = "entry-date";
-    date.textContent = d.date + "  " + d.mood;
+        item.append(date, mood, content, remove);
+        diaryList.appendChild(item);
+      });
+    }
 
-    const content = document.createElement("p");
-    content.className = "entry-text";
-    content.textContent = d.content;
-
-    const del = document.createElement("button");
-    del.className = "delete";
-    del.textContent = "삭제";
-    del.addEventListener("click", () => deleteDiary(d.id));
-
-    item.append(date, content, del);
-    area.append(item);
-  });
-}
-
-showDiaries();
-</script>
+    renderDiaries();
+  </script>
 </body>
 </html>
