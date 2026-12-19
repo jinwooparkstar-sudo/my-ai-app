@@ -4,7 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
   <title>마음 일기 ❤️</title>
+
+  <!-- 앱 아이콘 -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="8803C964-61A5-435F-94A6-CEECB4A1D1E6.png"
+  >
+
+  <link
+    rel="apple-touch-icon"
+    href="8803C964-61A5-435F-94A6-CEECB4A1D1E6.png"
+  >
+
+  <meta name="theme-color" content="#fff5f2">
 
   <style>
     * {
@@ -304,7 +319,10 @@
 
       <h2>오늘 있었던 일</h2>
 
-      <textarea id="content" placeholder="오늘은 어떤 하루였나요? 자유롭게 적어 보세요."></textarea>
+      <textarea
+        id="content"
+        placeholder="오늘은 어떤 하루였나요? 자유롭게 적어 보세요."
+      ></textarea>
 
       <button type="button" class="save" id="saveButton">
         일기 저장하기 ❤️
@@ -333,12 +351,16 @@
 
     try {
       diaries = JSON.parse(localStorage.getItem("mindDiary") || "[]");
-      if (!Array.isArray(diaries)) diaries = [];
+
+      if (!Array.isArray(diaries)) {
+        diaries = [];
+      }
     } catch {
       diaries = [];
     }
 
     const today = new Date();
+
     const localDate = [
       today.getFullYear(),
       String(today.getMonth() + 1).padStart(2, "0"),
@@ -349,7 +371,10 @@
 
     moodButtons.forEach(button => {
       button.addEventListener("click", () => {
-        moodButtons.forEach(item => item.classList.remove("selected"));
+        moodButtons.forEach(item => {
+          item.classList.remove("selected");
+        });
+
         button.classList.add("selected");
         selectedMood = button.dataset.mood;
       });
@@ -372,9 +397,9 @@
       }
 
       diaries.unshift({
-        date,
+        date: date,
         mood: selectedMood,
-        content
+        content: content
       });
 
       localStorage.setItem("mindDiary", JSON.stringify(diaries));
@@ -386,10 +411,14 @@
     });
 
     function deleteDiary(index) {
-      if (!confirm("이 일기를 삭제할까요?")) return;
+      if (!confirm("이 일기를 삭제할까요?")) {
+        return;
+      }
 
       diaries.splice(index, 1);
+
       localStorage.setItem("mindDiary", JSON.stringify(diaries));
+
       renderDiaries();
     }
 
@@ -400,6 +429,7 @@
         const empty = document.createElement("div");
         empty.className = "empty";
         empty.textContent = "아직 작성한 일기가 없어요.";
+
         diaryList.appendChild(empty);
         return;
       }
@@ -424,7 +454,10 @@
         remove.type = "button";
         remove.className = "delete";
         remove.textContent = "삭제하기";
-        remove.addEventListener("click", () => deleteDiary(index));
+
+        remove.addEventListener("click", () => {
+          deleteDiary(index);
+        });
 
         item.append(date, mood, content, remove);
         diaryList.appendChild(item);
