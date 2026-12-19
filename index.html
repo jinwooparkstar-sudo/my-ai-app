@@ -3,370 +3,176 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>AI</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마음 일기</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- color:#263746;background:white;
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px;
+  font-family: -apple-system, sans-serif;
+  background: #f1f6ff; color: #26354a;
 }
-button,textarea{font:inherit}
-button{cursor:pointer}
-.app{display:flex;height:100dvh;overflow:hidden}
-
-/* 사이드바 */
-.sidebar{
- width:270px;flex-shrink:0;background:#f5f9fc;
- border-right:1px solid #e8eef3;
- display:flex;flex-direction:column;padding:17px 12px;
- transition:transform .25s;
+.container {
+  max-width: 520px; margin: auto;
 }
-.side-top{display:flex;align-items:center;justify-content:space-between;padding:4px 5px 20px}
-.logo{font-size:23px;font-weight:800;color:#269bd5}
-.new-chat{
- width:100%;padding:12px;text-align:left;
- background:#e5f4fc;color:#258fc5;border:0;
- border-radius:12px;font-weight:600;
+header { text-align: center; margin: 25px 0; }
+header h1 { color: #477bb8; font-size: 32px; }
+header p { color: #8192a8; }
+.card {
+  background: white; padding: 22px;
+  border-radius: 22px; margin-bottom: 18px;
+  box-shadow: 0 5px 20px #dce7f5;
 }
-.side-label{font-size:12px;color:#8b9aa6;margin:25px 8px 10px}
-.history{overflow-y:auto;flex:1}
-.history-item{
- display:flex;align-items:center;gap:5px;
- padding:10px;border-radius:10px;margin-bottom:4px;
- font-size:14px;cursor:pointer;
+h2 { font-size: 19px; margin-top: 0; }
+.moods {
+  display: flex; justify-content: space-between;
+  gap: 8px; margin: 18px 0;
 }
-.history-item:hover{background:#eaf2f8}
-.history-item.active{background:#e2f1fa}
-.history-title{
- flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+.mood {
+  border: 2px solid #e5edf8; background: white;
+  border-radius: 15px; padding: 10px 5px;
+  font-size: 25px; cursor: pointer; flex: 1;
 }
-.delete{
- border:0;background:transparent;color:#9aa8b2;
- padding:4px;font-size:17px;
+.mood.selected {
+  border-color: #77a9e8; background: #eaf3ff;
 }
-.delete:hover{color:#e45b5b}
-.side-bottom{
- border-top:1px solid #e5ebef;padding:14px 5px 3px;
- color:#84939e;font-size:12px;
+input, textarea {
+  width: 100%; border: 1px solid #dce6f2;
+  border-radius: 13px; padding: 13px;
+  font: inherit; margin: 8px 0 15px;
 }
-
-/* 메인 화면 */
-.main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{
- height:60px;display:flex;align-items:center;gap:13px;
- padding:0 17px;border-bottom:1px solid #edf1f4;
+textarea { min-height: 130px; resize: vertical; }
+button.save {
+  width: 100%; padding: 15px; border: 0;
+  border-radius: 14px; background: #6598d6;
+  color: white; font-size: 16px; cursor: pointer;
 }
-.menu{
- border:0;background:transparent;font-size:23px;color:#536b7a;
+.entry {
+  border-bottom: 1px solid #edf1f7;
+  padding: 14px 0;
 }
-.top-title{font-weight:700;font-size:18px}
-.content{
- flex:1;overflow-y:auto;padding:25px 17px 30px;
+.entry:last-child { border: 0; }
+.entry-date { color: #8b9bb0; font-size: 13px; }
+.entry-text { white-space: pre-wrap; line-height: 1.6; }
+.delete {
+  border: 0; background: #fff0f0; color: #c66;
+  border-radius: 9px; padding: 7px 12px;
+  cursor: pointer; margin-top: 8px;
 }
-.messages{max-width:760px;margin:auto;display:flex;flex-direction:column;gap:25px}
-.welcome{text-align:center;margin:14vh 0 30px}
-.welcome h1{font-size:29px;margin-bottom:10px}
-.welcome p{color:#8b99a5;font-size:14px}
-.message{display:flex;gap:11px;align-items:flex-start}
-.avatar{
- width:32px;height:32px;flex-shrink:0;border-radius:50%;
- background:#e4f4fd;color:#218fca;display:grid;place-items:center;
- font-weight:bold;
-}
-.bubble{line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{justify-content:flex-end}
-.user .bubble{
- background:#edf5fa;border-radius:19px;
- padding:12px 16px;max-width:85%;
-}
-.suggestions{
- display:grid;grid-template-columns:1fr 1fr;
- gap:9px;max-width:600px;margin:30px auto;
-}
-.suggestion{
- background:white;border:1px solid #e1eaf0;border-radius:14px;
- padding:13px;text-align:left;color:#536575;font-size:14px;
-}
-.suggestion:hover{background:#f3faff}
-
-/* 입력창 */
-.input-area{
- padding:12px 15px 18px;
- background:linear-gradient(transparent,#fff 15%);
-}
-.composer{
- max-width:760px;margin:auto;border:1px solid #dce5eb;
- border-radius:25px;padding:10px 12px;
- display:flex;align-items:flex-end;gap:10px;
- box-shadow:0 3px 18px #dce8ef55;background:white;
-}
-textarea{
- flex:1;resize:none;border:0;outline:0;
- font-size:16px;line-height:1.5;min-height:28px;
- max-height:120px;color:#263746;background:transparent;
-}
-.send{
- background:#279bd5;color:white;border:0;
- border-radius:50%;width:38px;height:38px;
- font-size:21px;flex-shrink:0;
-}
-.hint{text-align:center;color:#9aa5ad;font-size:11px;margin-top:8px}
-.overlay{
- display:none;position:fixed;inset:0;
- background:#0005;z-index:4;
-}
-
-@media(max-width:650px){
- .sidebar{
-  position:fixed;z-index:5;left:0;top:0;bottom:0;
-  transform:translateX(-100%);
-  width:280px;box-shadow:5px 0 25px #0001;
- }
- .sidebar.open{transform:translateX(0)}
- .overlay.show{display:block}
- .welcome{margin:12vh 0 25px}
- .welcome h1{font-size:25px}
- .content{padding-left:13px;padding-right:13px}
- .suggestions{grid-template-columns:1fr 1fr}
-}
+.empty { color: #9aa9bb; text-align: center; padding: 20px; }
 </style>
 </head>
-
 <body>
-<div class="app">
+<div class="container">
+  <header>
+    <h1>💙 마음 일기</h1>
+    <p>오늘의 마음을 한 페이지에 담아요.</p>
+  </header>
 
-<aside class="sidebar" id="sidebar">
- <div class="side-top">
-  <div class="logo">AI ✦</div>
-  <button class="menu" onclick="closeSidebar()">✕</button>
- </div>
+  <section class="card">
+    <h2>오늘 기분은 어때요?</h2>
+    <div class="moods">
+      <button class="mood" data-mood="😊">😊</button>
+      <button class="mood" data-mood="😄">😄</button>
+      <button class="mood" data-mood="😐">😐</button>
+      <button class="mood" data-mood="😔">😔</button>
+      <button class="mood" data-mood="😴">😴</button>
+    </div>
 
- <button class="new-chat" onclick="newChat()">＋　새 채팅</button>
+    <h2>오늘 날짜</h2>
+    <input type="date" id="date">
 
- <div class="side-label">최근 대화</div>
- <div class="history" id="history"></div>
+    <h2>오늘 있었던 일</h2>
+    <textarea id="content" placeholder="오늘 하루는 어땠나요? 자유롭게 적어보세요."></textarea>
 
- <div class="side-bottom">AI · 나만의 AI 비서</div>
-</aside>
+    <button class="save" onclick="saveDiary()">일기 저장하기 💙</button>
+  </section>
 
-<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
-
-<section class="main">
- <header class="topbar">
-  <button class="menu" onclick="toggleSidebar()">☰</button>
-  <div class="top-title">AI</div>
- </header>
-
- <div class="content" id="content">
-  <div class="messages" id="messages"></div>
-  <div class="suggestions" id="suggestions">
-   <button class="suggestion" onclick="ask('재미있는 이야기 해줘')">💡 재미있는 이야기</button>
-   <button class="suggestion" onclick="ask('공부 계획을 짜줘')">📚 공부 계획 짜기</button>
-   <button class="suggestion" onclick="ask('멋진 아이디어 추천해줘')">✨ 아이디어 추천</button>
-   <button class="suggestion" onclick="ask('영어 공부를 도와줘')">🌎 영어 공부하기</button>
-  </div>
- </div>
-
- <div class="input-area">
-  <div class="composer">
-   <textarea id="input" rows="1"
-    placeholder="AI에게 무엇이든 물어보세요"></textarea>
-   <button class="send" onclick="send()">↑</button>
-  </div>
-  <div class="hint">AI의 답변은 틀릴 수 있어요.</div>
- </div>
-</section>
+  <section class="card">
+    <h2>📚 나의 일기 모음</h2>
+    <div id="entries"></div>
+  </section>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
+let selectedMood = "";
+let diaries = JSON.parse(localStorage.getItem("mindDiary") || "[]");
 
-let conversations = [];
-let currentId = null;
+const dateInput = document.getElementById("date");
+dateInput.value = new Date().toLocaleDateString("en-CA");
 
-try{
- conversations = JSON.parse(localStorage.getItem("aiConversations") || "[]");
- if(!Array.isArray(conversations)) conversations=[];
-}catch(e){conversations=[]}
-
-function save(){
- localStorage.setItem("aiConversations",JSON.stringify(conversations));
-}
-
-function makeId(){
- return Date.now().toString(36)+Math.random().toString(36).slice(2);
-}
-
-function current(){
- return conversations.find(c=>c.id===currentId);
-}
-
-function newChat(){
- currentId=null;
- $("input").value="";
- render();
- closeSidebar();
- $("input").focus();
-}
-
-function toggleSidebar(){
- $("sidebar").classList.toggle("open");
- $("overlay").classList.toggle("show");
-}
-
-function closeSidebar(){
- $("sidebar").classList.remove("open");
- $("overlay").classList.remove("show");
-}
-
-function openChat(id){
- currentId=id;
- render();
- closeSidebar();
-}
-
-function deleteChat(id,event){
- event.stopPropagation();
- conversations=conversations.filter(c=>c.id!==id);
- if(currentId===id) currentId=null;
- save();
- render();
-}
-
-function renderHistory(){
- const box=$("history");
- box.replaceChildren();
-
- [...conversations].reverse().forEach(c=>{
-  const row=document.createElement("div");
-  row.className="history-item"+(c.id===currentId?" active":"");
-  row.onclick=()=>openChat(c.id);
-
-  const title=document.createElement("span");
-  title.className="history-title";
-  title.textContent=c.title;
-
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="×";
-  del.title="대화 삭제";
-  del.onclick=e=>{
-   if(confirm("이 대화를 삭제할까요?")) deleteChat(c.id,e);
-  };
-
-  row.append(title,del);
-  box.append(row);
- });
-}
-
-function render(){
- renderHistory();
- const box=$("messages");
- box.replaceChildren();
- const c=current();
-
- if(!c||c.messages.length===0){
-  const welcome=document.createElement("div");
-  welcome.className="welcome";
-  const h=document.createElement("h1");
-  h.textContent="무엇을 도와드릴까요?";
-  const p=document.createElement("p");
-  p.textContent="궁금한 것을 자유롭게 물어보세요.";
-  welcome.append(h,p);
-  box.append(welcome);
-  $("suggestions").style.display="grid";
- }else{
-  $("suggestions").style.display="none";
-  c.messages.forEach(m=>{
-   const row=document.createElement("div");
-   row.className="message"+(m.role==="user"?" user":"");
-
-   if(m.role==="assistant"){
-    const avatar=document.createElement("div");
-    avatar.className="avatar";
-    avatar.textContent="✦";
-    row.append(avatar);
-   }
-
-   const bubble=document.createElement("div");
-   bubble.className="bubble";
-   bubble.textContent=m.text;
-   row.append(bubble);
-   box.append(row);
+document.querySelectorAll(".mood").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedMood = button.dataset.mood;
+    document.querySelectorAll(".mood").forEach(b => b.classList.remove("selected"));
+    button.classList.add("selected");
   });
- }
-
- requestAnimationFrame(()=>{
-  $("content").scrollTop=$("content").scrollHeight;
- });
-}
-
-function ask(text){
- $("input").value=text;
- send();
-}
-
-function send(){
- const input=$("input");
- const text=input.value.trim();
- if(!text)return;
-
- let c=current();
- if(!c){
-  c={
-   id:makeId(),
-   title:text.length>22?text.slice(0,22)+"…":text,
-   messages:[]
-  };
-  conversations.push(c);
-  currentId=c.id;
- }
-
- c.messages.push({role:"user",text});
- c.messages.push({role:"assistant",text:reply(text)});
-
- save();
- input.value="";
- input.style.height="28px";
- render();
-}
-
-function reply(text){
- if(/안녕|반가워/.test(text))
-  return "안녕! 만나서 반가워 😊 궁금한 게 있으면 편하게 물어봐!";
- if(/이름/.test(text))
-  return "나는 AI야! 너의 질문에 답하고 여러 가지 일을 도와주는 비서야.";
- if(/고마워|감사/.test(text))
-  return "천만에! 언제든 도움이 필요하면 말해줘 💙";
- if(/공부|숙제/.test(text))
-  return "물론이지! 어떤 과목을 공부하고 있어? 함께 차근차근 풀어보자.";
- if(/아이디어/.test(text))
-  return "좋아! 어떤 주제의 아이디어가 필요해? 함께 생각해 보자!";
- if(/날씨/.test(text))
-  return "현재 버전은 실시간 날씨에 연결되어 있지 않아. 날씨 앱에서 확인해 줘! ☀️";
-
- return "질문해 줘서 고마워! 😊\n\n현재 AI 앱은 기본 화면과 대화 기록을 시험하는 버전이야. 아직 실제 AI 모델과 연결되지 않아서 모든 질문에 답할 수는 없어.\n\n다음 단계에서 진짜 AI와 연결할 수 있어! 💙";
-}
-
-$("input").addEventListener("input",()=>{
- $("input").style.height="28px";
- $("input").style.height=Math.min($("input").scrollHeight,120)+"px";
 });
 
-$("input").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  send();
- }
-});
+function saveDiary() {
+  const date = dateInput.value;
+  const content = document.getElementById("content").value.trim();
 
-if(conversations.length){
- currentId=conversations[conversations.length-1].id;
+  if (!date || !selectedMood || !content) {
+    alert("날짜, 기분, 일기 내용을 모두 입력해 주세요!");
+    return;
+  }
+
+  diaries.unshift({
+    id: Date.now(),
+    date,
+    mood: selectedMood,
+    content
+  });
+
+  localStorage.setItem("mindDiary", JSON.stringify(diaries));
+  document.getElementById("content").value = "";
+  selectedMood = "";
+  document.querySelectorAll(".mood").forEach(b => b.classList.remove("selected"));
+  showDiaries();
+  alert("오늘의 일기를 저장했어요! 💙");
 }
-render();
+
+function deleteDiary(id) {
+  if (!confirm("이 일기를 삭제할까요?")) return;
+  diaries = diaries.filter(d => d.id !== id);
+  localStorage.setItem("mindDiary", JSON.stringify(diaries));
+  showDiaries();
+}
+
+function showDiaries() {
+  const area = document.getElementById("entries");
+
+  if (diaries.length === 0) {
+    area.innerHTML = '<div class="empty">아직 작성한 일기가 없어요.<br>첫 번째 마음을 기록해 보세요! 🌱</div>';
+    return;
+  }
+
+  area.replaceChildren();
+
+  diaries.forEach(d => {
+    const item = document.createElement("div");
+    item.className = "entry";
+
+    const date = document.createElement("div");
+    date.className = "entry-date";
+    date.textContent = d.date + "  " + d.mood;
+
+    const content = document.createElement("p");
+    content.className = "entry-text";
+    content.textContent = d.content;
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "삭제";
+    del.addEventListener("click", () => deleteDiary(d.id));
+
+    item.append(date, content, del);
+    area.append(item);
+  });
+}
+
+showDiaries();
 </script>
 </body>
 </html>
